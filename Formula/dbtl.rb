@@ -5,23 +5,23 @@ class Dbtl < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.5/dbtl-v0.7.5-aarch64-apple-darwin.tar.gz"
-      sha256 "112587a71b2907bed98538042aa397e9243afed35225507ae6210a4e6e8c41c3"
+      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.6/dbtl-v0.7.6-aarch64-apple-darwin.tar.gz"
+      sha256 "8e3c9face708108858c314b2c17f2ff34c4d19e32a22af175fda8417b0e95a77"
     end
     on_intel do
-      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.5/dbtl-v0.7.5-x86_64-apple-darwin.tar.gz"
-      sha256 "f58eb3a7aca61ce9c81341f0d1270fe74679b5dac1deb1307923cf7e9b54ceed"
+      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.6/dbtl-v0.7.6-x86_64-apple-darwin.tar.gz"
+      sha256 "219ab2bd8af072f747f8c6e689c12a2b87a0e5e818779559174ecc5010f65696"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.5/dbtl-v0.7.5-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6037c654b636e700c6f025d4cb2679d545dccde19300836ab17eaf6e6d2c3428"
+      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.6/dbtl-v0.7.6-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "e57a65c63232a67b3b474bd0730ffa37af4bc6acad330f7ee04acecebc1f89a0"
     end
     on_intel do
-      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.5/dbtl-v0.7.5-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "6d28d61247b5b7f794c1247e1cf284940ddaba5f570d2994658fbfc9cc490de8"
+      url "https://github.com/hytfjwr/dbtl/releases/download/v0.7.6/dbtl-v0.7.6-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "57440317c12751bef464f090b231328d94ed3281a22a58b8ea59f1d7f1e8549c"
     end
   end
 
