@@ -1,6 +1,6 @@
 cask "scrollswitch" do
-  version "0.1.0"
-  sha256 "2d40fb358ab26d074cf9774f7c828795609a5beedc781e21fab242619e5ae8b4"
+  version "0.1.1"
+  sha256 "b414f2b70aba0658515ee33b3465e5b249c95d99d419df2fef9dada5bd4e310f"
 
   url "https://github.com/hytfjwr/ScrollSwitch/releases/download/v#{version}/ScrollSwitch.zip"
   name "ScrollSwitch"
