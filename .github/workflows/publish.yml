@@ -1,5 +1,8 @@
 name: Auto-merge cask updates
 
+# Merges the version-bump PRs that the release workflows of hytfjwr's apps open here,
+# once brew test-bot has passed. Anything else waits for a manual review.
+
 on:
   workflow_run:
     workflows: ["brew test-bot"]
@@ -8,35 +11,60 @@ on:
 
 jobs:
   auto-merge:
+    # Only runs from a branch of this repository; PRs from forks never qualify.
     if: >
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'pull_request'
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
     steps:
-      - name: Get PR number
+      - name: Check the PR is an automated version bump
         id: pr
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const prs = context.payload.workflow_run.pull_requests;
+            const run = context.payload.workflow_run;
+            const prs = run.pull_requests;
             if (!prs || prs.length === 0) {
               core.info('No PR found for this workflow run, skipping');
-              core.setOutput('found', 'false');
               return;
             }
-            core.setOutput('found', 'true');
-            core.setOutput('number', prs[0].number);
+            const { owner, repo } = context.repo;
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: prs[0].number });
+
+            const problems = [];
+            if (pr.state !== 'open') problems.push(`state is ${pr.state}`);
+            if (pr.user.login !== 'hytfjwr') problems.push(`author is ${pr.user.login}`);
+            if (pr.head.repo?.full_name !== `${owner}/${repo}`) problems.push('head is not a branch of this repository');
+            if (pr.base.ref !== pr.base.repo.default_branch) problems.push(`base is ${pr.base.ref}`);
+            if (pr.head.sha !== run.head_sha) problems.push('PR head changed after the tested commit');
+
+            // Version bumps only touch formulae, casks and the README table.
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number });
+            const allowed = (name) => /^(Casks|Formula)\/[^/]+\.rb$/.test(name) || name === 'README.md';
+            for (const file of files) {
+              if (!allowed(file.filename)) problems.push(`changes ${file.filename}`);
+            }
+
+            if (problems.length > 0) {
+              core.notice(`Not auto-merging #${pr.number}: ${problems.join('; ')}`);
+              return;
+            }
+            core.setOutput('number', pr.number);
+            core.setOutput('sha', run.head_sha);
 
       - name: Merge PR and delete branch
-        if: steps.pr.outputs.found == 'true'
+        if: steps.pr.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.sha }}
         run: |
           gh pr merge "$PR_NUMBER" \
             --repo "$GITHUB_REPOSITORY" \
             --squash \
-            --delete-branch
+            --delete-branch \
+            --match-head-commit "$HEAD_SHA"
