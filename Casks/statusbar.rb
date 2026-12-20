@@ -1,6 +1,6 @@
 cask "statusbar" do
-  version "0.20.4"
-  sha256 "acad41fb2fcbf370c4fe39ad4be248212e9a934c1e2aee5059b98a2f3f4429a2"
+  version "0.21.0"
+  sha256 "4523a4f4a73e74130f7dfbd77ad08d5539fab46ed5d158783d1cff0125f23ccb"
 
   url "https://github.com/hytfjwr/StatusBar/releases/download/v#{version}/StatusBar.zip"
   name "StatusBar"
