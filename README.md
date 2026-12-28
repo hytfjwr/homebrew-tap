@@ -24,3 +24,4 @@ brew tap hytfjwr/tap
 | --- | --- | --- |
 | [StatusBar](https://github.com/hytfjwr/StatusBar) | Swift-native custom status bar (macOS 26+) | `brew install --cask hytfjwr/tap/statusbar` |
 | [ScrollSwitch](https://github.com/hytfjwr/ScrollSwitch) | Separate scroll directions for trackpad and mouse (macOS 14+) | `brew install --cask hytfjwr/tap/scrollswitch` |
+| [Sururi](https://github.com/hytfjwr/sururi) | Japanese input method with an engine written in Blood (macOS 15+, Apple silicon) | `brew install --cask hytfjwr/tap/sururi` |
