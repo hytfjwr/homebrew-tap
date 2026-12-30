@@ -1,6 +1,6 @@
 cask "sururi" do
-  version "0.3.0"
-  sha256 "ded18ef016bb31448e3bb3c0562f0966fce46fc11b41ea794140dcde9b981ac2"
+  version "0.3.1"
+  sha256 "111f7da0b127eb8e11a3c512400a61168bdec51e8763ccca88ecffbf280c56ea"
 
   url "https://github.com/hytfjwr/sururi/releases/download/v#{version}/Sururi.zip"
   name "Sururi"
