@@ -1,6 +1,6 @@
 cask "sururi" do
-  version "0.2.0"
-  sha256 "0003d9b9fd9e1f1b802a01bdc3618254dcb2c2157d7fcac32d3857b48375a775"
+  version "0.3.0"
+  sha256 "ded18ef016bb31448e3bb3c0562f0966fce46fc11b41ea794140dcde9b981ac2"
 
   url "https://github.com/hytfjwr/sururi/releases/download/v#{version}/Sururi.zip"
   name "Sururi"
@@ -31,8 +31,9 @@ cask "sururi" do
       trash:  "~/Library/Containers/io.github.hytfjwr.inputmethod.Sururi"
 
   caveats <<~EOS
-    The first time, log out and back in, and add Sururi in System Settings:
+    The first time, add Sururi in System Settings:
       Keyboard > Input Sources > Edit... > + > Japanese > するり
+    If it is not in the list, log out and back in.
 
     After an update, macOS asks once whether Sururi may use the key to its
     history. Enter your login password and choose "Always Allow".
