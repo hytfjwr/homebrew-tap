@@ -1,6 +1,6 @@
 cask "sururi" do
-  version "0.3.1"
-  sha256 "111f7da0b127eb8e11a3c512400a61168bdec51e8763ccca88ecffbf280c56ea"
+  version "0.4.0"
+  sha256 "8e2aee7508615118719f060997cd4070e7773af0effb3d5037fa5c422fe590e0"
 
   url "https://github.com/hytfjwr/sururi/releases/download/v#{version}/Sururi.zip"
   name "Sururi"
@@ -32,7 +32,7 @@ cask "sururi" do
 
   caveats <<~EOS
     The first time, add Sururi in System Settings:
-      Keyboard > Input Sources > Edit... > + > Japanese > するり
+      Keyboard > Input Sources > Edit... > + > Japanese > Hiragana (Sururi)
     If it is not in the list, log out and back in.
 
     After an update, macOS asks once whether Sururi may use the key to its
